@@ -2,37 +2,34 @@
 # source: https://adventofcode.com/2026
 
 import os
+from collections import Counter
+from math import prod
 from pathlib import Path
 
 def clear_console():
+    """Clear the terminal and display the puzzle heading."""
     os.system('cls' if os.name == 'nt' else 'clear')
     print('< .... AoC 2026 Day X, part 1 .... >')
     print()
     return
 
 def process_the_data(theData):
-    #set initial position for the dataset
-    totalScore = 42
-    
-    # The test input contains one integer per line.
-    for theRow in theData:
-        int(theRow)
-
-    return totalScore
+    """Multiply up to three most common IDs, breaking ties by first appearance."""
+    return prod(int(id) for id, count in Counter(theData).most_common(3))
 
 def get_the_data():
-    #read the test puzzle input 
+    """Read the test input as a list of IDs, one per line."""
     input_path = Path(__file__).with_name('day1_2026_test_puzzle_input.txt')
+    #input_path = Path(__file__).with_name('day1_2026_puzzle_input.txt')
     return input_path.read_text(encoding='utf-8').splitlines()
 
 def start_the_engine():
-    #get the data and read them into a list
+    """Read the input, calculate the result, and print it."""
     theData = get_the_data()
     
-    #process the data and return the answer -> correct answer is: 12
-    valueX = process_the_data(theData) 
+    result = process_the_data(theData)
     
-    print('What would your total score be  -> ', valueX,'\n') 
+    print('Product of the three most common IDs -> ', result, '\n')
     return 
 
 #let's start
