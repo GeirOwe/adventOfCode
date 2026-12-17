@@ -19,8 +19,8 @@ def process_the_data(theData):
 
 def get_the_data():
     """Read the test input as a list of IDs, one per line."""
-    input_path = Path(__file__).with_name('day1_2026_test_puzzle_input.txt')
-    #input_path = Path(__file__).with_name('day1_2026_puzzle_input.txt')
+    #input_path = Path(__file__).with_name('day1_2026_test_puzzle_input.txt')
+    input_path = Path(__file__).with_name('day1_2026_puzzle_input.txt')
     return input_path.read_text(encoding='utf-8').splitlines()
 
 def start_the_engine():
